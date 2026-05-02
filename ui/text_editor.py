@@ -69,8 +69,7 @@ class HighlightTextEdit(QTextEdit):
         cursor.movePosition(QTextCursor.Right, QTextCursor.KeepAnchor, self._highlight_length)
         
         normal_format = QTextCharFormat()
-        normal_format.clearBackground()
-        normal_format.clearUnderline()
+        normal_format.setFontUnderline(False)
         cursor.setCharFormat(normal_format)
         
         self._highlight_start = -1
@@ -97,8 +96,7 @@ class HighlightTextEdit(QTextEdit):
         cursor.select(QTextCursor.Document)
         
         normal_format = QTextCharFormat()
-        normal_format.clearBackground()
-        normal_format.clearUnderline()
+        normal_format.setFontUnderline(False)
         cursor.setCharFormat(normal_format)
     
     def load_text(self, text: str):
